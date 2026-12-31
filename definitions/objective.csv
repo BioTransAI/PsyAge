@@ -1,0 +1,71 @@
+feature,name,unit,group,transform,adjustment
+20159,"Online symbol–digit matching, correct responses",correct responses,Cognition,None,Earlier test score and interval
+20191,Online fluid intelligence score,correct responses,Cognition,None,Earlier test score and interval
+20156,Online numeric trail completion time,s,Cognition,ln(x),Earlier test score and interval
+20157,Online alphanumeric trail completion time,s,Cognition,ln(x),Earlier test score and interval
+20023,In-person mean reaction time for correct matches,ms,Cognition,ln(x),
+20016,In-person fluid intelligence score,correct responses,Cognition,None,
+20018,In-person prospective memory task difficulty,ordinal (0–2),Cognition,Ordinal,
+46+47,Maximum grip strength across both hands,kg,Physical function,None,Height
+20019+20021,Mean speech reception threshold in noise across both ears,dB SNR,Physical function,None,
+4105+4124,Mean bilateral heel bone mineral density,g/cm²,Physical function,None,
+48,Waist circumference,cm,Anthropometry,None,
+49,Hip circumference,cm,Anthropometry,None,
+23099,Body fat percentage,%,Anthropometry,None,
+23101,Whole-body fat-free mass,kg,Anthropometry,None,
+23102,Total body water mass,kg,Anthropometry,None,
+23105,Basal metabolic rate,kJ,Anthropometry,None,
+23127,Trunk fat percentage,%,Anthropometry,None,
+23111+23115,Mean bilateral leg fat percentage,%,Anthropometry,None,
+23113+23117,Combined fat-free mass of both legs,kg,Anthropometry,None,
+23119+23123,Mean bilateral arm fat percentage,%,Anthropometry,None,
+23121+23125,Combined fat-free mass of both arms,kg,Anthropometry,None,
+21001,Body mass index,kg/m²,Anthropometry,None,
+102,Mean resting pulse rate,bpm,Haemodynamics,None,
+4079,Mean diastolic blood pressure,mmHg,Haemodynamics,None,
+4080,Mean systolic blood pressure,mmHg,Haemodynamics,None,
+21021,Pulse wave arterial stiffness index,m/s,Haemodynamics,None,
+3062,Maximum forced vital capacity,mL,Physical function,None,Height
+3063,Maximum forced expiratory volume in 1 s,mL,Physical function,None,Height
+3064,Maximum peak expiratory flow,L/min,Physical function,None,Height
+3063+3062,Ratio of maximum FEV₁ to maximum FVC,ratio,Physical function,None,Height
+23247,Android tissue fat fraction (DXA),fraction,DXA and MRI,None,
+23258,Arm lean mass (DXA),g,DXA and MRI,None,
+23259,Arm tissue fat fraction (DXA),fraction,DXA and MRI,None,
+23264,Gynoid tissue fat fraction (DXA),fraction,DXA and MRI,None,
+23275,Leg lean mass (DXA),g,DXA and MRI,None,
+23276,Leg tissue fat fraction (DXA),fraction,DXA and MRI,None,
+23280,Total lean mass (DXA),g,DXA and MRI,None,
+23281,Whole-body tissue fat fraction (DXA),fraction,DXA and MRI,None,
+23285,Trunk lean mass (DXA),g,DXA and MRI,None,
+23286,Trunk tissue fat fraction (DXA),fraction,DXA and MRI,None,
+23204,Lumbar spine bone mineral density (L1–L4),g/cm²,Bone,None,
+23225,Arm bone mineral density,g/cm²,Bone,None,
+23231,Leg bone mineral density,g/cm²,Bone,None,
+23232,Pelvic bone mineral density,g/cm²,Bone,None,
+23236,Total body bone mineral density,g/cm²,Bone,None,
+22407,Visceral adipose tissue volume (MRI),L,DXA and MRI,None,Height
+22408,Abdominal subcutaneous adipose tissue volume (MRI),L,DXA and MRI,None,Height
+22409,Total thigh fat-free muscle volume (MRI),L,DXA and MRI,None,Height
+22420,Left ventricular ejection fraction (MRI),%,ECG and MRI,None,
+22421,Left ventricular end-diastolic volume (MRI),mL,ECG and MRI,None,Height
+22422,Left ventricular end-systolic volume (MRI),mL,ECG and MRI,None,Height
+22423,Left ventricular stroke volume (MRI),mL,ECG and MRI,None,Height
+22424,Cardiac output (MRI),L/min,ECG and MRI,None,
+22426,Mean heart rate (cardiac MRI),bpm,ECG and MRI,None,
+12677,Central systolic pressure (pulse wave analysis),mmHg,Haemodynamics,None,
+12678,Central pulse pressure (pulse wave analysis),mmHg,Haemodynamics,None,
+12680,Central augmentation pressure (pulse wave analysis),mmHg,Haemodynamics,None,
+12681,Augmentation index (pulse wave analysis),%,Haemodynamics,None,
+12682,Cardiac output (pulse wave analysis),L/min,Haemodynamics,None,
+12685,Total peripheral resistance (pulse wave analysis),PRU,Haemodynamics,None,
+12686,Stroke volume (pulse wave analysis),mL,Haemodynamics,None,Height
+12687,Mean arterial pressure (pulse wave analysis),mmHg,Haemodynamics,None,
+12336,Ventricular rate (resting ECG),bpm,ECG and MRI,None,
+12338,P-wave duration (resting ECG),ms,ECG and MRI,None,
+12340,QRS duration (resting ECG),ms,ECG and MRI,None,
+22330,PQ interval (resting ECG),ms,ECG and MRI,None,
+22332,Corrected QT interval (resting ECG),ms,ECG and MRI,None,
+23208+23299,Mean bilateral femoral neck bone mineral density,g/cm²,Bone,None,
+23212+23291,Mean bilateral total femur bone mineral density,g/cm²,Bone,None,
+22671+22674+22677+22680,Mean carotid intima–media thickness across four angles,µm,Haemodynamics,None,

@@ -1,0 +1,54 @@
+{
+  "CatBoost": {
+    "depth": 8,
+    "iterations": 749,
+    "l2_leaf_reg": 21.618142495925657,
+    "learning_rate": 0.09154336788266289,
+    "random_strength": 0.13790123995838433
+  },
+  "LightGBM": {
+    "learning_rate": 0.07814376045125189,
+    "min_child_samples": 438,
+    "n_estimators": 810,
+    "num_leaves": 13,
+    "reg_lambda": 3.660651181475651
+  },
+  "XGBoost": {
+    "learning_rate": 0.07732252688291683,
+    "max_depth": 4,
+    "min_child_weight": 2.5231950803649608,
+    "n_estimators": 650,
+    "reg_lambda": 1.6177821269037667,
+    "tree_method": "hist"
+  },
+  "HistGBR": {
+    "l2_regularization": 0.30065685813464105,
+    "learning_rate": 0.15958591532151092,
+    "max_bins": 32,
+    "max_iter": 130,
+    "max_leaf_nodes": 32,
+    "min_samples_leaf": 355
+  },
+  "OrdinalGAM": {
+    "ridge": 0.05000403341521463,
+    "smooth": 0.45867372866938194
+  },
+  "Huber": {
+    "alpha": 8.212452883341181e-05,
+    "epsilon": 1.0932114033070541
+  },
+  "LinearSVR": {},
+  "Ridge": {
+    "alpha": 0.0001
+  },
+  "ElasticNet": {
+    "alpha": 1.2670903216789666e-05,
+    "l1_ratio": 0.11338549476907385
+  },
+  "CART": {
+    "max_depth": 12,
+    "max_features": 38,
+    "min_samples_leaf": 27,
+    "min_samples_split": 466
+  }
+}

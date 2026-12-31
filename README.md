@@ -1,49 +1,99 @@
-# Psychological Age in UK Biobank
+# PsyAge
 
-*Analysis workflow · Prediction, interpretation, and health associations*
+**Psychosocial age reflects prior health and is associated with near-term mortality**
 
-[psychological_age_analysis.R](psychological_age_analysis.R) presents the analysis sequence below. Model settings, statistical formulas, and covariates are retained from the supplied code. Visualization and figure exports are omitted.
+This repository accompanies the study of 60 responses to the first UK Biobank Mental Health Questionnaire (MHQ1). It contains a portable implementation of the analyses behind Figures 1–5, Extended Data Figures 1–4, Supplementary Tables 1–13 and Supplementary Data 1.
 
-## Workflow
+**The example model and every example record are synthetic.** The code can be run offline after installation. The repository contains no UK Biobank participant records or fitted study weights. An approved analysis requires access to the study inputs described in the [data guide](docs/inputs.md).
 
-| Module | Analysis | Main operations |
-| :---: | :--- | :--- |
-| **1** | Input checks and candidate learners | Check numeric inputs, remove constant features, map feature names, and define 20 regression learners. |
-| **2** | Model selection and test evaluation | Use an 80/20 split; compare learners by five-fold training cross-validation and select the minimum-MAE model for held-out evaluation. |
-| **3** | Full-cohort predictions | Generate ten-fold out-of-fold (OOF) predictions and fit the selected learner to all participants. |
-| **4** | Feature interpretation | Calculate LightGBM feature importance, SHAP contributions, and feature-level summaries. |
-| **5** | PAA and phenotypes | Derive psychological age acceleration (PAA); regress PAA on each phenotype, age, and covariates; apply Benjamini–Hochberg correction. |
-| **6** | Disease and mortality | Fit Cox, negative-binomial, and Fine–Gray models, including two-year lag and baseline disease-burden analyses. |
-| **7** | Diagnostics and nonlinearity | Assess proportional hazards, three-degree-of-freedom natural splines, and four-knot restricted cubic splines; retain numerical predictions. |
+## Quick start
 
-## Measures and adjustment
+Use Linux on an x86-64 CPU. The scoring example needs Python only. The complete example also uses R and CPU PyTorch. No GPU is required. Run commands from the repository root.
 
-**PAA** is the residual from `pred ~ age`. Phenotype models use PAA as the outcome. Disease and mortality models use standardized `PAA_z` as the exposure.
+### 1. Create the Python environment
 
-Adjustment includes age, sex, ethnicity, Townsend deprivation index, qualifications, income, assessment-centre region, employment, and smoking. The corresponding covariate fields are `sex`, `ethnicity_5cat`, `town_index`, `qual_category`, `income`, `assessment_centre`, `employment`, and `smoking`; assessment centres are grouped into seven regions.
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-> **Interpretation block:** Module 4 uses LightGBM-specific importance and contribution methods. It expects the model object used for interpretation to be compatible with LightGBM.
+### 2. Score eight example questionnaires
 
-## Inputs and use
+```bash
+mkdir -p outputs
+python -m psyage.predict models/demo examples/responses.csv outputs/predictions.csv
+```
 
-| Input | Expected content |
-| :--- | :--- |
-| Main data object | `datall$q_final$mhq2016`: numeric age `label` and questionnaire features, with participant IDs in row names; `datall$age_data_2016`: assessment dates, completion status, and age. |
-| Covariates and phenotypes | Participant-level covariates and phenotype measurements linked by participant ID. |
-| Annotations | Feature dictionary and phenotype annotations. |
-| Clinical events | Participant IDs, hospital ICD-10 codes and event dates, and death dates. |
+Compare the output with [expected_predictions.csv](examples/expected_predictions.csv). The first example has one missing answer and a predicted age of approximately 68.856911 years. A typical run takes a few seconds. Supply original response codes. The script handles the two reversed items and checks that no row has more than six missing answers. It refuses to overwrite an existing output.
 
-1. Replace descriptive `<PLACEHOLDERS>` with local input, output, and directory locations; repeated placeholders identify the same resource.
-2. Make the required data and software available, then run modules in order. Official UKB schema URLs remain in the script for annotation downloads.
-3. Inspect the exported analysis results. Plotting is not part of this distribution.
+### 3. Run all analyses on synthetic inputs
 
-<details>
-<summary><strong>Software</strong></summary>
+Install PyTorch and the four R packages below. A working R installation with its recommended packages usually includes MASS, nnet and survival. The [environment notes](docs/environment.md) give the original and tested versions, system requirements and troubleshooting steps.
 
-R packages include `data.table`, `mlr3`, `mlr3learners`, `mlr3extralearners`, `lightgbm`, `parallel`, `survival`, `MASS`, `cmprsk`, and `rms`, plus the backend packages required by the configured learners. Natural splines use `splines`. Worker settings are retained in the script.
+```bash
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+Rscript -e 'p <- c("data.table","MASS","nnet","survival"); missing <- setdiff(p, rownames(installed.packages())); if(length(missing)) install.packages(missing, repos="https://cloud.r-project.org")'
+python -m unittest tests.test_ages enrichment.test_enrichment
+python run.py demo --out outputs/demo --jobs 3
+```
 
-</details>
+The end-to-end example took about one minute on the test CPU with three workers. Choose a fresh output directory for a repeat run. A successful run writes `completed.json` and 13 CSV tables in `outputs/demo/tables/`. Other files include diagnostic results, cohort counts and locally trained example models. The CSV tables hold analytical results. The journal page layouts and illustrations are outside the scope of the code.
 
----
+| Example check | Expected |
+| --- | ---: |
+| Eligible questionnaires out of 905 generated | 900 |
+| Development and holdout | 720 and 180 |
+| Questionnaire items and domains | 60 and 12 |
+| Physiological, protein and NMR tests | 86, 2,923 and 251 |
+| Enrichment tests in 18 artificial libraries | 72 |
+| Molecular age models and common-sample comparisons | 17 and 19 |
+| Objective outcomes from the parent screen | 70 of 175 |
+| Pairs and model estimates | 22 and 44 |
+| Brain MRI model fits | 2,610 |
+| Candidate inpatient conditions and eligible synthetic conditions | 49 and 1 |
+| Mortality estimates and joint or contrast tests | 36 and 24 |
 
-Participant-level data and computed results are not included. The analyses were not rerun as part of these presentation edits.
+The simulated effect sizes, event frequencies and prediction accuracy have no clinical interpretation. The demo keeps the study's age splits and multiplicity rules. It uses one inexpensive configuration per learner, shorter clock training and a separate artificial enrichment example. On synthetic data the lowest-error learner can differ from CatBoost. The demo still applies CatBoost to illustrate the paper's scoring procedure.
+
+## What each analysis produces
+
+| Manuscript location | Question | Implementation |
+| --- | --- | --- |
+| Fig. 1, Extended Data Fig. 1, Tables 1–3 | How well do the responses estimate age, and which items contribute most? | [Eligibility and coding](psyage/cohort.py), [learners](psyage/learners.py), [training and SHAP](psyage/train.py) |
+| Fig. 2, Extended Data Fig. 2, Tables 4–6 | Which earlier measurements differ with subsequent psychosocial age acceleration? | [Single-marker models and cross-platform comparisons](measures/README.md) |
+| Fig. 2d, Table 7, Supplementary Data 1 | Which annotations are over-represented among associated markers? | [Enrichment](enrichment/README.md) |
+| Fig. 3, Extended Data Fig. 3, Table 8 | How do molecular ages at blood collection relate to later questionnaire age? | [Molecular clocks](clocks/README.md) |
+| Fig. 4, Tables 9–10 | Do differences in later performance persist after adjustment for earlier values? | [Follow-up and paired models](measures/README.md) |
+| Table 11 | Which subsequent brain measurements are associated with the age residual? | [Imaging](imaging/README.md) |
+| Fig. 5, Extended Data Fig. 4, Tables 12–13 | How do earlier illness and follow-up time affect associations with hospital records and mortality? | [Clinical endpoints](clinical/README.md) |
+
+## Reproduce the study in an approved environment
+
+Prepare the harmonised inputs in [docs/inputs.md](docs/inputs.md). Individual-level access is controlled by [UK Biobank](https://www.ukbiobank.ac.uk/use-our-data/apply-for-access/). Keep inputs, analysis outputs, model parameters and participant-level predictions within the authorised environment pending disclosure review. The commands below assume the example directory layout.
+
+```bash
+python run.py search --data data --out outputs/study --jobs 4
+python scripts/check_study.py outputs/study
+python clocks/check.py outputs/study/clocks --reference
+```
+
+- **search** evaluates 100 distinct configurations for each of ten learners on the same five development folds. It uses pooled mean absolute error (MAE) to select a configuration. If the selected age model differs from the study configuration, the script saves the development results and stops before holdout evaluation. Inspect cohort eligibility, data release and software versions.
+- **fixed** refits the ten [selected configurations](definitions/selected.json) and reproduces the holdout evaluation, item contributions, scoring and downstream analyses. Replace `search` with `fixed` and use a fresh output folder to skip the 1,000-configuration search. The 17 blood-based clocks still undergo full training.
+- The [study checks](scripts/check_study.py) compare selected aggregate outputs against reported counts, estimates, directions and correction families. These checks do not alter results. A new release of the source data, withdrawals or numerical differences can change the estimates.
+
+### Two distinct age estimates
+
+The 121,998-person development fit was evaluated in 30,500 held-out participants. This model is the one used for item attribution. Its portable form contains a CatBoost file and a JSON file specifying the input order and development medians.
+
+For the association analyses, all 152,498 participants received a prediction from one of ten refits that excluded their own fold. The code regresses these predictions on age at MHQ1 with an intercept. **PAA** denotes the residual in years. The standardised exposure uses the sample standard deviation of the entire scored cohort. Age is also included in the association models. A single saved development model cannot reproduce those out-of-fold residuals. See [model use](models/README.md).
+
+## Synthetic data and research use
+
+The [simulation code](psyage/synthetic.py) draws artificial birth months, visit dates, covariates and responses using fixed random seeds, with designed exclusions, age gradients and missing answers. The eight example rows are taken from this simulation and assigned labels SIM-001 through SIM-008. The [measurements](measures/synthetic.py), [molecular assays](clocks/run.py), [MRI visits](imaging/run.py), [events](clinical/demo.py) and [annotation tests](enrichment/run.py) are generated in their respective modules to exercise matching, transformations and statistical procedures.
+
+No individual-level UK Biobank data were used to create the synthetic examples. None of the identifiers links to a study participant. No network request or transfer of research data is part of the pipeline. This software is intended for research.
+
+## Citation and licence
+
+Version 1.0.0. See [CITATION.cff](CITATION.cff) for machine-readable citation details and [LICENSE](LICENSE) for the MIT licence on the original code. Access to UK Biobank data, source annotations and third-party materials remains subject to their respective terms. See [provenance and software notes](docs/environment.md).

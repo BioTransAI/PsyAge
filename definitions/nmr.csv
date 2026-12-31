@@ -1,0 +1,252 @@
+feature,name,unit,group,type
+20280,Glucose–lactate composite,mmol/L,Glycolysis-related metabolites,Composite
+20281,Spectrometer-corrected alanine,mmol/L,Amino acids,Corrected assay
+23400,Total cholesterol,mmol/L,Cholesterol,Composite
+23401,Non-HDL cholesterol,mmol/L,Cholesterol,Composite
+23402,"Remnant cholesterol (non-HDL, non-LDL)",mmol/L,Cholesterol,Composite
+23403,VLDL cholesterol,mmol/L,Cholesterol,Composite
+23404,Clinical LDL cholesterol,mmol/L,Cholesterol,Non-derived
+23405,LDL cholesterol,mmol/L,Cholesterol,Composite
+23406,HDL cholesterol,mmol/L,Cholesterol,Composite
+23407,Total triglycerides,mmol/L,Triglycerides,Composite
+23408,Triglycerides in VLDL,mmol/L,Triglycerides,Composite
+23409,Triglycerides in LDL,mmol/L,Triglycerides,Composite
+23410,Triglycerides in HDL,mmol/L,Triglycerides,Composite
+23411,Total phospholipids in lipoprotein particles,mmol/L,Phospholipids,Composite
+23412,Phospholipids in VLDL,mmol/L,Phospholipids,Composite
+23413,Phospholipids in LDL,mmol/L,Phospholipids,Composite
+23414,Phospholipids in HDL,mmol/L,Phospholipids,Composite
+23415,Total esterified cholesterol,mmol/L,Cholesteryl esters,Composite
+23416,Cholesteryl esters in VLDL,mmol/L,Cholesteryl esters,Composite
+23417,Cholesteryl esters in LDL,mmol/L,Cholesteryl esters,Composite
+23418,Cholesteryl esters in HDL,mmol/L,Cholesteryl esters,Composite
+23419,Total free cholesterol,mmol/L,Free cholesterol,Composite
+23420,Free cholesterol in VLDL,mmol/L,Free cholesterol,Composite
+23421,Free cholesterol in LDL,mmol/L,Free cholesterol,Composite
+23422,Free cholesterol in HDL,mmol/L,Free cholesterol,Composite
+23423,Total lipids in lipoprotein particles,mmol/L,Total lipids,Composite
+23424,Total lipids in VLDL,mmol/L,Total lipids,Composite
+23425,Total lipids in LDL,mmol/L,Total lipids,Composite
+23426,Total lipids in HDL,mmol/L,Total lipids,Composite
+23427,Total lipoprotein particle concentration,mmol/L,Lipoprotein particle concentration,Composite
+23428,VLDL particle concentration,mmol/L,Lipoprotein particle concentration,Composite
+23429,LDL particle concentration,mmol/L,Lipoprotein particle concentration,Composite
+23430,HDL particle concentration,mmol/L,Lipoprotein particle concentration,Composite
+23431,Mean VLDL particle diameter,nm,Lipoprotein particle size,Non-derived
+23432,Mean LDL particle diameter,nm,Lipoprotein particle size,Non-derived
+23433,Mean HDL particle diameter,nm,Lipoprotein particle size,Non-derived
+23434,Phosphoglycerides,mmol/L,Other lipids,Non-derived
+23435,Triglyceride-to-phosphoglyceride ratio,ratio,Other lipids,Ratio
+23436,Total cholines,mmol/L,Other lipids,Non-derived
+23437,Phosphatidylcholines,mmol/L,Other lipids,Non-derived
+23438,Sphingomyelins,mmol/L,Other lipids,Non-derived
+23439,Apolipoprotein B,g/L,Apolipoproteins,Non-derived
+23440,Apolipoprotein A-I,g/L,Apolipoproteins,Non-derived
+23441,Apolipoprotein B to apolipoprotein A-I ratio,ratio,Apolipoproteins,Ratio
+23442,Total fatty acids,mmol/L,Fatty acids,Composite
+23443,Degree of fatty acid unsaturation,degree,Fatty acids,Non-derived
+23444,Omega-3 fatty acids,mmol/L,Fatty acids,Non-derived
+23445,Omega-6 fatty acids,mmol/L,Fatty acids,Non-derived
+23446,Polyunsaturated fatty acids,mmol/L,Fatty acids,Composite
+23447,Monounsaturated fatty acids,mmol/L,Fatty acids,Non-derived
+23448,Saturated fatty acids,mmol/L,Fatty acids,Non-derived
+23449,Linoleic acid,mmol/L,Fatty acids,Non-derived
+23450,Docosahexaenoic acid,mmol/L,Fatty acids,Non-derived
+23451,Omega-3 fatty acids (% of total fatty acids),%,Fatty acids,Percentage
+23452,Omega-6 fatty acids (% of total fatty acids),%,Fatty acids,Percentage
+23453,Polyunsaturated fatty acids (% of total fatty acids),%,Fatty acids,Percentage
+23454,Monounsaturated fatty acids (% of total fatty acids),%,Fatty acids,Percentage
+23455,Saturated fatty acids (% of total fatty acids),%,Fatty acids,Percentage
+23456,Linoleic acid (% of total fatty acids),%,Fatty acids,Percentage
+23457,Docosahexaenoic acid (% of total fatty acids),%,Fatty acids,Percentage
+23458,Polyunsaturated to monounsaturated fatty acid ratio,ratio,Fatty acids,Ratio
+23459,Omega-6 to omega-3 fatty acid ratio,ratio,Fatty acids,Ratio
+23460,Alanine,mmol/L,Amino acids,Non-derived
+23461,Glutamine,mmol/L,Amino acids,Non-derived
+23462,Glycine,mmol/L,Amino acids,Non-derived
+23463,Histidine,mmol/L,Amino acids,Non-derived
+23464,Total branched-chain amino acids,mmol/L,Amino acids,Composite
+23465,Isoleucine,mmol/L,Amino acids,Non-derived
+23466,Leucine,mmol/L,Amino acids,Non-derived
+23467,Valine,mmol/L,Amino acids,Non-derived
+23468,Phenylalanine,mmol/L,Amino acids,Non-derived
+23469,Tyrosine,mmol/L,Amino acids,Non-derived
+23470,Glucose,mmol/L,Glycolysis-related metabolites,Non-derived
+23471,Lactate,mmol/L,Glycolysis-related metabolites,Non-derived
+23472,Pyruvate,mmol/L,Glycolysis-related metabolites,Non-derived
+23473,Citrate,mmol/L,Glycolysis-related metabolites,Non-derived
+23474,3-Hydroxybutyrate,mmol/L,Ketone bodies,Non-derived
+23475,Acetate,mmol/L,Ketone bodies,Non-derived
+23476,Acetoacetate,mmol/L,Ketone bodies,Non-derived
+23477,Acetone,mmol/L,Ketone bodies,Non-derived
+23478,Creatinine,mmol/L,Fluid balance,Non-derived
+23479,Albumin,g/L,Fluid balance,Non-derived
+23480,Glycoprotein acetyls (GlycA),mmol/L,Inflammation,Non-derived
+23481,Particle concentration of chylomicrons and extremely large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23482,Total lipids in chylomicrons and extremely large VLDL,mmol/L,Lipoprotein subclasses,Composite
+23483,Phospholipids in chylomicrons and extremely large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23484,Cholesterol in chylomicrons and extremely large VLDL,mmol/L,Lipoprotein subclasses,Composite
+23485,Cholesteryl esters in chylomicrons and extremely large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23486,Free cholesterol in chylomicrons and extremely large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23487,Triglycerides in chylomicrons and extremely large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23488,Particle concentration of very large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23489,Total lipids in very large VLDL,mmol/L,Lipoprotein subclasses,Composite
+23490,Phospholipids in very large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23491,Cholesterol in very large VLDL,mmol/L,Lipoprotein subclasses,Composite
+23492,Cholesteryl esters in very large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23493,Free cholesterol in very large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23494,Triglycerides in very large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23495,Particle concentration of large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23496,Total lipids in large VLDL,mmol/L,Lipoprotein subclasses,Composite
+23497,Phospholipids in large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23498,Cholesterol in large VLDL,mmol/L,Lipoprotein subclasses,Composite
+23499,Cholesteryl esters in large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23500,Free cholesterol in large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23501,Triglycerides in large VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23502,Particle concentration of medium VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23503,Total lipids in medium VLDL,mmol/L,Lipoprotein subclasses,Composite
+23504,Phospholipids in medium VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23505,Cholesterol in medium VLDL,mmol/L,Lipoprotein subclasses,Composite
+23506,Cholesteryl esters in medium VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23507,Free cholesterol in medium VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23508,Triglycerides in medium VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23509,Particle concentration of small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23510,Total lipids in small VLDL,mmol/L,Lipoprotein subclasses,Composite
+23511,Phospholipids in small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23512,Cholesterol in small VLDL,mmol/L,Lipoprotein subclasses,Composite
+23513,Cholesteryl esters in small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23514,Free cholesterol in small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23515,Triglycerides in small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23516,Particle concentration of very small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23517,Total lipids in very small VLDL,mmol/L,Lipoprotein subclasses,Composite
+23518,Phospholipids in very small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23519,Cholesterol in very small VLDL,mmol/L,Lipoprotein subclasses,Composite
+23520,Cholesteryl esters in very small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23521,Free cholesterol in very small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23522,Triglycerides in very small VLDL,mmol/L,Lipoprotein subclasses,Non-derived
+23523,Particle concentration of IDL,mmol/L,Lipoprotein subclasses,Non-derived
+23524,Total lipids in IDL,mmol/L,Lipoprotein subclasses,Composite
+23525,Phospholipids in IDL,mmol/L,Lipoprotein subclasses,Non-derived
+23526,Cholesterol in IDL,mmol/L,Lipoprotein subclasses,Composite
+23527,Cholesteryl esters in IDL,mmol/L,Lipoprotein subclasses,Non-derived
+23528,Free cholesterol in IDL,mmol/L,Lipoprotein subclasses,Non-derived
+23529,Triglycerides in IDL,mmol/L,Lipoprotein subclasses,Non-derived
+23530,Particle concentration of large LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23531,Total lipids in large LDL,mmol/L,Lipoprotein subclasses,Composite
+23532,Phospholipids in large LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23533,Cholesterol in large LDL,mmol/L,Lipoprotein subclasses,Composite
+23534,Cholesteryl esters in large LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23535,Free cholesterol in large LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23536,Triglycerides in large LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23537,Particle concentration of medium LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23538,Total lipids in medium LDL,mmol/L,Lipoprotein subclasses,Composite
+23539,Phospholipids in medium LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23540,Cholesterol in medium LDL,mmol/L,Lipoprotein subclasses,Composite
+23541,Cholesteryl esters in medium LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23542,Free cholesterol in medium LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23543,Triglycerides in medium LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23544,Particle concentration of small LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23545,Total lipids in small LDL,mmol/L,Lipoprotein subclasses,Composite
+23546,Phospholipids in small LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23547,Cholesterol in small LDL,mmol/L,Lipoprotein subclasses,Composite
+23548,Cholesteryl esters in small LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23549,Free cholesterol in small LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23550,Triglycerides in small LDL,mmol/L,Lipoprotein subclasses,Non-derived
+23551,Particle concentration of very large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23552,Total lipids in very large HDL,mmol/L,Lipoprotein subclasses,Composite
+23553,Phospholipids in very large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23554,Cholesterol in very large HDL,mmol/L,Lipoprotein subclasses,Composite
+23555,Cholesteryl esters in very large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23556,Free cholesterol in very large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23557,Triglycerides in very large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23558,Particle concentration of large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23559,Total lipids in large HDL,mmol/L,Lipoprotein subclasses,Composite
+23560,Phospholipids in large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23561,Cholesterol in large HDL,mmol/L,Lipoprotein subclasses,Composite
+23562,Cholesteryl esters in large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23563,Free cholesterol in large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23564,Triglycerides in large HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23565,Particle concentration of medium HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23566,Total lipids in medium HDL,mmol/L,Lipoprotein subclasses,Composite
+23567,Phospholipids in medium HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23568,Cholesterol in medium HDL,mmol/L,Lipoprotein subclasses,Composite
+23569,Cholesteryl esters in medium HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23570,Free cholesterol in medium HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23571,Triglycerides in medium HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23572,Particle concentration of small HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23573,Total lipids in small HDL,mmol/L,Lipoprotein subclasses,Composite
+23574,Phospholipids in small HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23575,Cholesterol in small HDL,mmol/L,Lipoprotein subclasses,Composite
+23576,Cholesteryl esters in small HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23577,Free cholesterol in small HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23578,Triglycerides in small HDL,mmol/L,Lipoprotein subclasses,Non-derived
+23579,Phospholipids in chylomicrons and extremely large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23580,Cholesterol in chylomicrons and extremely large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23581,Cholesteryl esters in chylomicrons and extremely large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23582,Free cholesterol in chylomicrons and extremely large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23583,Triglycerides in chylomicrons and extremely large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23584,Phospholipids in very large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23585,Cholesterol in very large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23586,Cholesteryl esters in very large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23587,Free cholesterol in very large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23588,Triglycerides in very large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23589,Phospholipids in large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23590,Cholesterol in large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23591,Cholesteryl esters in large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23592,Free cholesterol in large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23593,Triglycerides in large VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23594,Phospholipids in medium VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23595,Cholesterol in medium VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23596,Cholesteryl esters in medium VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23597,Free cholesterol in medium VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23598,Triglycerides in medium VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23599,Phospholipids in small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23600,Cholesterol in small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23601,Cholesteryl esters in small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23602,Free cholesterol in small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23603,Triglycerides in small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23604,Phospholipids in very small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23605,Cholesterol in very small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23606,Cholesteryl esters in very small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23607,Free cholesterol in very small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23608,Triglycerides in very small VLDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23609,Phospholipids in IDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23610,Cholesterol in IDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23611,Cholesteryl esters in IDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23612,Free cholesterol in IDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23613,Triglycerides in IDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23614,Phospholipids in large LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23615,Cholesterol in large LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23616,Cholesteryl esters in large LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23617,Free cholesterol in large LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23618,Triglycerides in large LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23619,Phospholipids in medium LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23620,Cholesterol in medium LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23621,Cholesteryl esters in medium LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23622,Free cholesterol in medium LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23623,Triglycerides in medium LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23624,Phospholipids in small LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23625,Cholesterol in small LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23626,Cholesteryl esters in small LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23627,Free cholesterol in small LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23628,Triglycerides in small LDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23629,Phospholipids in very large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23630,Cholesterol in very large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23631,Cholesteryl esters in very large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23632,Free cholesterol in very large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23633,Triglycerides in very large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23634,Phospholipids in large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23635,Cholesterol in large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23636,Cholesteryl esters in large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23637,Free cholesterol in large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23638,Triglycerides in large HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23639,Phospholipids in medium HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23640,Cholesterol in medium HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23641,Cholesteryl esters in medium HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23642,Free cholesterol in medium HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23643,Triglycerides in medium HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23644,Phospholipids in small HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23645,Cholesterol in small HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23646,Cholesteryl esters in small HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23647,Free cholesterol in small HDL (% of subclass lipids),%,Relative lipid composition,Percentage
+23648,Triglycerides in small HDL (% of subclass lipids),%,Relative lipid composition,Percentage

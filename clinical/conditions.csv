@@ -1,0 +1,50 @@
+condition_id,condition,sex_limit,code_count
+LTC01,Stroke,,37
+LTC02,Heart valve disorders,,41
+LTC03,Hypertension,,14
+LTC04,Heart failure,,6
+LTC05,Coronary artery disease,,32
+LTC06,Venous thromboembolism,,11
+LTC07,Arrhythmia,,14
+LTC08,Peripheral artery disease,,9
+LTC09,Aneurysm,,9
+LTC10,Chronic primary pain,,7
+LTC11,Peripheral neuropathy,,47
+LTC12,Parkinson’s disease and related disorders,,5
+LTC13,Multiple sclerosis,,1
+LTC14,Epilepsy,,15
+LTC15,Paralysis,,8
+LTC16,Chronic liver disease,,29
+LTC17,Gastro-oesophageal reflux disease,,2
+LTC18,Peptic ulcer disease,,36
+LTC19,Diverticular disease,,9
+LTC20,Inflammatory bowel disease,,11
+LTC21,Chronic pancreatitis,,3
+LTC22,Connective tissue disease,,451
+LTC23,Gout,,67
+LTC24,Long-term musculoskeletal disorders after injury,,29
+LTC25,Osteoarthritis,,81
+LTC26,Osteoporosis,,190
+LTC27,Solid organ cancers,,335
+LTC28,Melanoma,,10
+LTC29,Secondary malignancies and cancers of unspecified site,,29
+LTC30,Haematological cancers,,90
+LTC31,Thyroid disorders,,19
+LTC32,Diabetes mellitus,,61
+LTC33,Addison’s disease,,2
+LTC34,Cystic fibrosis,,4
+LTC35,Sleep apnoea,,1
+LTC36,Chronic obstructive pulmonary disease,,14
+LTC37,Asthma,,5
+LTC38,Bronchiectasis,,2
+LTC39,Chronic kidney disease and related renal diagnoses,,58
+LTC40,End-stage kidney disease and related care,,12
+LTC41,Prostatic hyperplasia,1,1
+LTC42,Endometriosis,0,9
+LTC43,Tuberculosis,,74
+LTC44,Lyme disease and related diagnoses,,3
+LTC45,HIV infection or AIDS,,29
+LTC46,Ménière’s disease,,1
+LTC47,Hearing impairment and hearing device status,,18
+LTC48,Visual impairment,,7
+LTC49,Anaemia,,67
