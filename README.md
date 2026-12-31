@@ -1,16 +1,73 @@
 # PsyAge
 
-**Psychosocial age reflects prior health and is associated with near-term mortality**
+*Psychosocial age reflects prior health and is associated with near-term mortality*
 
-This repository accompanies the study of 60 responses to the first UK Biobank Mental Health Questionnaire (MHQ1). It contains a portable implementation of the analyses behind Figures 1–5, Extended Data Figures 1–4, Supplementary Tables 1–13 and Supplementary Data 1.
+[Study design](#study-design) · [Analysis guide](#analysis-guide) · [Scoring example](#scoring-example) · [Full example](#full-example) · [Study reproduction](#study-reproduction) · [Citation](#citation)
 
-**The example model and every example record are synthetic.** The code can be run offline after installation. The repository contains no UK Biobank participant records or fitted study weights. An approved analysis requires access to the study inputs described in the [data guide](docs/inputs.md).
+**PsyAge estimates chronological age from 60 questionnaire responses** about mental health, life experiences, behaviour and well-being. We developed it in 152,498 UK Biobank participants who completed the first online Mental Health Questionnaire (MHQ1).
 
-## Quick start
+Among people of the same age, those with older psychosocial profiles had older proteomic and metabolic ages in blood collected about 7.6 years earlier. They also had lower lung function at follow-up, even after accounting for earlier lung function. The association with mortality was strongest in the first two years after MHQ1 and weakened substantially after adjustment for a single question about previous life-threatening illness.
 
-Use Linux on an x86-64 CPU. The scoring example needs Python only. The complete example also uses R and CPU PyTorch. No GPU is required. Run commands from the repository root.
+> **Try PsyAge without UK Biobank access.** [Score eight simulated questionnaires](#scoring-example) in Python or [run the full analysis example](#full-example) with Python and R. All example records and the bundled CatBoost model come from simulations. The performance estimates in the next section refer to the UK Biobank study.
 
-### 1. Create the Python environment
+## Study design
+
+The questionnaire provides a common time point for comparing health measurements made years apart. Only questionnaire responses enter the PsyAge model.
+
+| Before MHQ1 | At MHQ1 | After MHQ1 |
+| --- | --- | --- |
+| Physiological measurements, plasma proteins and metabolites | 60 responses across 12 domains, with age at questionnaire completion as the training target | Repeat physical and cognitive assessments, brain MRI, hospital admissions and deaths |
+| [Individual markers](measures/README.md) · [Molecular ages](clocks/README.md) | [Questionnaire items](definitions/items.csv) · [Age estimation](psyage/train.py) | [Paired assessments](measures/README.md) · [MRI](imaging/README.md) · [Clinical outcomes](clinical/README.md) |
+
+### Age prediction
+
+We compared ten algorithms using the same five development folds and evaluated 100 configurations per algorithm. CatBoost had the lowest pooled mean absolute error (MAE). We refitted the selected model on the development set, evaluated it in the holdout set and used TreeSHAP to estimate the contribution of each response.
+
+| CatBoost evaluation | Participants | MAE (years) | Pearson’s *r* |
+| --- | ---: | ---: | ---: |
+| Development, fivefold cross-validation | 121,998 | 5.61 | 0.466 |
+| Held-out evaluation | 30,500 | 5.62 | 0.463 |
+
+### Psychosocial age acceleration
+
+For the association analyses, we kept the selected settings and divided the full cohort into ten new folds. Each participant received a prediction from a model fitted without their fold. We regressed these predictions on chronological age at MHQ1.
+
+**Psychosocial age acceleration (PAA)** is the difference, in years, between a person's predicted age and the fitted mean prediction for people of that chronological age. Positive values indicate an older profile than expected for age. The association models also adjust for chronological age.
+
+<details>
+<summary><strong>Worked example</strong> · How a 71-year-old can have a predicted age of 67.82 and positive PAA</summary>
+
+In the [full simulation](#full-example), record `345` has a chronological age of 71 years. The model predicts 67.82 years. The fitted mean prediction at age 71 is 65.59 years, so PAA is **67.82 − 65.59 = +2.23 years**. The predicted age is lower than 71 but higher than the average prediction for someone aged 71.
+
+To inspect this calculation, run the full example and read the row with `eid = 345` in `outputs/demo/age/cohort.csv`. The columns `age`, `pred_age`, `paa` and `paa_z` give chronological age, out-of-fold prediction, the residual in years and the standardised residual. The fitted intercept and slope are in `outputs/demo/age/calibration.json`.
+
+</details>
+
+## Analysis guide
+
+Each row links the manuscript to the relevant code or module guide. The outputs in `tables/` correspond to Supplementary Tables 1–13. They contain analysis results in CSV format. Final figure layouts are outside the scope of this repository.
+
+| Manuscript | Analyses and code | Output |
+| --- | --- | --- |
+| Fig. 1 · Extended Data Fig. 1 | [Cohort selection and response coding](psyage/cohort.py), [model comparison](psyage/learners.py), [holdout evaluation, SHAP and PAA](psyage/train.py) | T01–T03 |
+| Fig. 2 · Extended Data Fig. 2 | [Earlier measurements](measures/README.md) covering 86 physiological and biochemical traits, 2,923 protein assays and 251 NMR measures | T04–T06 |
+| Fig. 2d · Supplementary Data 1 | [Functional enrichment](enrichment/README.md) of associated proteins and metabolites, with assay-specific reference sets | T07 |
+| Fig. 3 · Extended Data Fig. 3 | [12 proteomic and 5 metabolic clocks](clocks/README.md) trained in participants outside the PsyAge cohort | T08 |
+| Fig. 4 | [Later cognitive and physical function](measures/README.md), including 22 paired outcomes with and without adjustment for earlier measurements | T09–T10 |
+| Supplementary Table 11 | [Brain MRI](imaging/README.md) covering 870 imaging measures after MHQ1 | T11 |
+| Fig. 5a,b · Extended Data Fig. 4 | [First inpatient records](clinical/hospital.R) and comparisons of prior hospital diagnoses with self-reported illness | T12 |
+| Fig. 5c,d · Extended Data Fig. 4 | [All-cause mortality](clinical/mortality.R) during days 1–730 and later follow-up, with a separate landmark analysis | T13 |
+
+## Scoring example
+
+Use a Linux x86-64 environment with Python 3.11. No GPU, R installation or UK Biobank account is needed for this example. Clone the repository or open an extracted copy of the source archive.
+
+```bash
+git clone https://github.com/BioTransAI/UKB-PsyAge.git
+cd UKB-PsyAge
+```
+
+Create a Python environment in the repository root.
 
 ```bash
 python3.11 -m venv .venv
@@ -18,82 +75,99 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 2. Score eight example questionnaires
+Run the following commands from the repository root. Scoring takes a few seconds after installation.
 
 ```bash
 mkdir -p outputs
 python -m psyage.predict models/demo examples/responses.csv outputs/predictions.csv
 ```
 
-Compare the output with [expected_predictions.csv](examples/expected_predictions.csv). The first example has one missing answer and a predicted age of approximately 68.856911 years. A typical run takes a few seconds. Supply original response codes. The script handles the two reversed items and checks that no row has more than six missing answers. It refuses to overwrite an existing output.
+The first two rows should match these [expected predictions](examples/expected_predictions.csv) to six decimal places.
 
-### 3. Run all analyses on synthetic inputs
+| eid | psyage_years | imputed | source |
+| --- | ---: | ---: | --- |
+| SIM-001 | 68.856911 | 1 | synthetic demonstration |
+| SIM-002 | 56.192638 | 0 | synthetic demonstration |
 
-Install PyTorch and the four R packages below. A working R installation with its recommended packages usually includes MASS, nnet and survival. The [environment notes](docs/environment.md) give the original and tested versions, system requirements and troubleshooting steps.
+`imputed` counts missing answers filled with training medians. This command returns a predicted age. Estimating PAA requires the cohort-level procedure described [above](#psychosocial-age-acceleration).
+
+<details>
+<summary><strong>Input format, missing answers and model files</strong></summary>
+
+- [responses.csv](examples/responses.csv) contains a unique row identifier (`eid`) and all 60 fields in the [item dictionary](definitions/items.csv). Supply the original response codes. Leave missing answers blank.
+- The [scoring code](psyage/predict.py) validates responses and [reverses](psyage/cohort.py) the two happiness items (20458 and 20459). A record may have up to six missing answers. The command stops if any record exceeds this limit or if the output file already exists.
+- The [example model](models/demo/age.cbm) contains six trees fitted to 720 simulated records. Its [specification](models/demo/spec.json) gives the field order, imputation medians and file checksums. Use this model to test the software. Its predictions have no clinical interpretation.
+- The [study settings](definitions/selected.json) include the 749-tree CatBoost configuration selected in development. Fitted study weights are excluded. See the [model guide](models/README.md) for saving and applying a locally fitted model.
+
+</details>
+
+## Full example
+
+Continue in the same Python environment. The complete example also requires R, four R packages and CPU PyTorch. With R installed and `Rscript` on your path, the commands below install missing packages, run six tests and start the simulation. See [software versions and system requirements](docs/environment.md).
 
 ```bash
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-Rscript -e 'p <- c("data.table","MASS","nnet","survival"); missing <- setdiff(p, rownames(installed.packages())); if(length(missing)) install.packages(missing, repos="https://cloud.r-project.org")'
+Rscript -e '
+  pkgs <- c("data.table", "MASS", "nnet", "survival")
+  missing <- setdiff(pkgs, rownames(installed.packages()))
+  if (length(missing)) install.packages(missing, repos = "https://cloud.r-project.org")
+'
 python -m unittest tests.test_ages enrichment.test_enrichment
 python run.py demo --out outputs/demo --jobs 3
 ```
 
-The end-to-end example took about one minute on the test CPU with three workers. Choose a fresh output directory for a repeat run. A successful run writes `completed.json` and 13 CSV tables in `outputs/demo/tables/`. Other files include diagnostic results, cohort counts and locally trained example models. The CSV tables hold analytical results. The journal page layouts and illustrations are outside the scope of the code.
+The run takes about one minute on the test CPU. It generates 905 artificial records, retains 900 after eligibility checks and splits them into 720 development and 180 holdout records. The example uses one configuration per algorithm, shorter molecular clock training and artificial annotation sets. The demonstration uses CatBoost for scoring even if another algorithm performs better on the simulated data.
 
-| Example check | Expected |
-| --- | ---: |
-| Eligible questionnaires out of 905 generated | 900 |
-| Development and holdout | 720 and 180 |
-| Questionnaire items and domains | 60 and 12 |
-| Physiological, protein and NMR tests | 86, 2,923 and 251 |
-| Enrichment tests in 18 artificial libraries | 72 |
-| Molecular age models and common-sample comparisons | 17 and 19 |
-| Objective outcomes from the parent screen | 70 of 175 |
-| Pairs and model estimates | 22 and 44 |
-| Brain MRI model fits | 2,610 |
-| Candidate inpatient conditions and eligible synthetic conditions | 49 and 1 |
-| Mortality estimates and joint or contrast tests | 36 and 24 |
+| Look in `outputs/demo/` | What to check |
+| --- | --- |
+| `completed.json` | Run mode, Python version and elapsed time for each stage |
+| `age/T03.csv` | Development and holdout performance for all ten algorithms |
+| `age/cohort.csv` | Tenfold predictions and PAA for the 900 simulated participants |
+| `tables/T01.csv` through `tables/T13.csv` | The 13 analysis tables |
+| `clinical/mortality_effects.csv` | Early, later and landmark estimates under each adjustment set |
 
-The simulated effect sizes, event frequencies and prediction accuracy have no clinical interpretation. The demo keeps the study's age splits and multiplicity rules. It uses one inexpensive configuration per learner, shorter clock training and a separate artificial enrichment example. On synthetic data the lowest-error learner can differ from CatBoost. The demo still applies CatBoost to illustrate the paper's scoring procedure.
+For a repeat run, choose a new output directory. The [pipeline](run.py) leaves previous runs intact.
 
-## What each analysis produces
+## Study reproduction
 
-| Manuscript location | Question | Implementation |
-| --- | --- | --- |
-| Fig. 1, Extended Data Fig. 1, Tables 1–3 | How well do the responses estimate age, and which items contribute most? | [Eligibility and coding](psyage/cohort.py), [learners](psyage/learners.py), [training and SHAP](psyage/train.py) |
-| Fig. 2, Extended Data Fig. 2, Tables 4–6 | Which earlier measurements differ with subsequent psychosocial age acceleration? | [Single-marker models and cross-platform comparisons](measures/README.md) |
-| Fig. 2d, Table 7, Supplementary Data 1 | Which annotations are over-represented among associated markers? | [Enrichment](enrichment/README.md) |
-| Fig. 3, Extended Data Fig. 3, Table 8 | How do molecular ages at blood collection relate to later questionnaire age? | [Molecular clocks](clocks/README.md) |
-| Fig. 4, Tables 9–10 | Do differences in later performance persist after adjustment for earlier values? | [Follow-up and paired models](measures/README.md) |
-| Table 11 | Which subsequent brain measurements are associated with the age residual? | [Imaging](imaging/README.md) |
-| Fig. 5, Extended Data Fig. 4, Tables 12–13 | How do earlier illness and follow-up time affect associations with hospital records and mortality? | [Clinical endpoints](clinical/README.md) |
+Analysing participant records requires [approved UK Biobank access](https://www.ukbiobank.ac.uk/use-our-data/apply-for-access/). Prepare the harmonised survey, biomarker, imaging and linkage files according to the [input guide](docs/inputs.md). The [enrichment module](enrichment/README.md) reads only the mapping and annotation columns from Supplementary Data 1.
 
-## Reproduce the study in an approved environment
-
-Prepare the harmonised inputs in [docs/inputs.md](docs/inputs.md). Individual-level access is controlled by [UK Biobank](https://www.ukbiobank.ac.uk/use-our-data/apply-for-access/). Keep inputs, analysis outputs, model parameters and participant-level predictions within the authorised environment pending disclosure review. The commands below assume the example directory layout.
+Choose one of the two modes in the approved analysis environment. The paths below are examples.
 
 ```bash
+# Repeat the full development search and subsequent analyses
 python run.py search --data data --out outputs/study --jobs 4
+
+# Alternatively, refit the ten selected configurations and run the subsequent analyses
+python run.py fixed --data data --out outputs/refit --jobs 4
+```
+
+In `search` mode, a different winning configuration stops the run before holdout evaluation. Review the input release, cohort selection and software versions if this occurs. Both modes generate new tenfold PsyAge predictions and fit all 17 molecular clocks. Keep the data, fitted models and participant-level outputs in the approved research environment.
+
+<details>
+<summary><strong>Check the research results against the manuscript</strong></summary>
+
+Run these checks on the research output. For a fixed-configuration run, substitute `outputs/refit` for `outputs/study`.
+
+```bash
 python scripts/check_study.py outputs/study
 python clocks/check.py outputs/study/clocks --reference
 ```
 
-- **search** evaluates 100 distinct configurations for each of ten learners on the same five development folds. It uses pooled mean absolute error (MAE) to select a configuration. If the selected age model differs from the study configuration, the script saves the development results and stops before holdout evaluation. Inspect cohort eligibility, data release and software versions.
-- **fixed** refits the ten [selected configurations](definitions/selected.json) and reproduces the holdout evaluation, item contributions, scoring and downstream analyses. Replace `search` with `fixed` and use a fresh output folder to skip the 1,000-configuration search. The 17 blood-based clocks still undergo full training.
-- The [study checks](scripts/check_study.py) compare selected aggregate outputs against reported counts, estimates, directions and correction families. These checks do not alter results. A new release of the source data, withdrawals or numerical differences can change the estimates.
+The checks compare cohort counts, model performance, effect estimates and multiple-testing corrections with the study summaries. The clock checks also inspect the dimensions and provenance of the locally fitted models. Neither command changes the estimates. Data releases and participant withdrawals can affect agreement.
 
-### Two distinct age estimates
+</details>
 
-The 121,998-person development fit was evaluated in 30,500 held-out participants. This model is the one used for item attribution. Its portable form contains a CatBoost file and a JSON file specifying the input order and development medians.
+## Data and model availability
 
-For the association analyses, all 152,498 participants received a prediction from one of ten refits that excluded their own fold. The code regresses these predictions on age at MHQ1 with an intercept. **PAA** denotes the residual in years. The standardised exposure uses the sample standard deviation of the entire scored cohort. Age is also included in the association models. A single saved development model cannot reproduce those out-of-fold residuals. See [model use](models/README.md).
+The repository contains no UK Biobank participant records, individual predictions from the study or models fitted to participant data. It includes the study field definitions, model configurations and selected aggregate values used for [reproduction checks](scripts/check_study.py).
 
-## Synthetic data and research use
+The [questionnaire generator](psyage/synthetic.py) uses fixed random seeds to simulate birth months, assessment dates and responses with age-related differences, skipped questions and missing values. The [measurement](measures/synthetic.py), [blood](clocks/run.py), [imaging](imaging/run.py), [clinical](clinical/demo.py) and [enrichment](enrichment/run.py) modules generate their own synthetic inputs. No individual-level UK Biobank data were used to generate the examples.
 
-The [simulation code](psyage/synthetic.py) draws artificial birth months, visit dates, covariates and responses using fixed random seeds, with designed exclusions, age gradients and missing answers. The eight example rows are taken from this simulation and assigned labels SIM-001 through SIM-008. The [measurements](measures/synthetic.py), [molecular assays](clocks/run.py), [MRI visits](imaging/run.py), [events](clinical/demo.py) and [annotation tests](enrichment/run.py) are generated in their respective modules to exercise matching, transformations and statistical procedures.
+## Citation
 
-No individual-level UK Biobank data were used to create the synthetic examples. None of the identifiers links to a study participant. No network request or transfer of research data is part of the pipeline. This software is intended for research.
+**PsyAge contributors.** *PsyAge analysis code*. Version 1.0.0. [BioTransAI/UKB-PsyAge](https://github.com/BioTransAI/UKB-PsyAge).
 
-## Citation and licence
+See [CITATION.cff](CITATION.cff) for citation metadata. When reporting an analysis, include the commit identifier used. The [MIT licence](LICENSE) covers the original code. Data and third-party annotations remain subject to their respective terms.
 
-Version 1.0.0. See [CITATION.cff](CITATION.cff) for machine-readable citation details and [LICENSE](LICENSE) for the MIT licence on the original code. Access to UK Biobank data, source annotations and third-party materials remains subject to their respective terms. See [provenance and software notes](docs/environment.md).
+For software questions, [open an issue](https://github.com/BioTransAI/UKB-PsyAge/issues) with the command, software versions and a reproducible example using synthetic records.
